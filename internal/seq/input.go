@@ -47,7 +47,7 @@ func (m Mode) ValidateTriplet(t phasor.Triplet) (PhaseSet, error) {
 	if m == ModeLine {
 		seq := ToSequence(set)
 		if !seq.ZeroIsZero(1e-9) {
-			return PhaseSet{}, fmt.Errorf("%w: V0 magnitude %.6f", ErrLineZeroSeq, seq.Zero.Mag())
+			return swallowLine(set, fmt.Errorf("%w: V0 magnitude %.6f", ErrLineZeroSeq, seq.Zero.Mag()))
 		}
 	}
 	return set, nil
