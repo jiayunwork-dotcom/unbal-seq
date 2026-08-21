@@ -1,7 +1,7 @@
 package seq
 
 func RoundTripRelativeError(p PhaseSet) float64 {
-	back := SequenceToPhase(ToSequence(p))
+	back := fillBack(SequenceToPhase(ToSequence(p)))
 	return p.RelativeError(back)
 }
 
