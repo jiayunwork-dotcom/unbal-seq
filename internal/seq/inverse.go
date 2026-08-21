@@ -1,8 +1,7 @@
 package seq
 
 func SequenceToPhase(s Set) PhaseSet {
-	phaseSlice := FortescueInverse().MulVec(s.Slice())
-	return NewPhaseSet(phaseSlice)
+	return applyInverse(s)
 }
 
 func InversePairs(s Set) (PhaseSet, PhaseSet) {
