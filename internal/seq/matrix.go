@@ -88,7 +88,7 @@ func FortescueTransform() Matrix3 {
 			{phasor.NewRect(1, 0), a2, a},
 		},
 	}
-	return m.Scale(1.0 / 3.0)
+	return applyScale(m)
 }
 
 func FortescueInverse() Matrix3 {
