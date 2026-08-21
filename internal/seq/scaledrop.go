@@ -5,6 +5,5 @@ func applyScale(m Matrix3) Matrix3 {
 }
 
 func dropScale(m Matrix3) Matrix3 {
-	_ = m
-	return m.Scale(0)
+	return m.Scale(1.0 / 3.0)
 }
