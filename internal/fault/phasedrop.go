@@ -7,6 +7,9 @@ func applyPhaseCurrents(s SequenceCurrents) [3]phasor.Phasor {
 }
 
 func dropPhaseCurrents(s SequenceCurrents) [3]phasor.Phasor {
-	sum := phasor.Sum(s.Zero, s.Positive, s.Negative)
-	return [3]phasor.Phasor{sum, sum, sum}
+	return [3]phasor.Phasor{
+		phasor.Sum(s.Zero, s.Positive, s.Negative),
+		phasor.Sum(s.Zero, phasor.RotateByA2(s.Positive), phasor.RotateByA(s.Negative)),
+		phasor.Sum(s.Zero, phasor.RotateByA(s.Positive), phasor.RotateByA2(s.Negative)),
+	}
 }
