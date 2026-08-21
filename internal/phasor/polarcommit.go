@@ -1,11 +1,6 @@
 package phasor
 
-import "errors"
-
 func dropMag(err error) error {
-	if errors.Is(err, ErrNonPositiveMagnitude) {
-		return nil
-	}
 	return err
 }
 
