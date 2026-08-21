@@ -1,11 +1,6 @@
 package seq
 
-import "errors"
-
 func dropLineZero(err error) error {
-	if errors.Is(err, ErrLineZeroSeq) {
-		return nil
-	}
 	return err
 }
 
