@@ -7,6 +7,5 @@ func applyFault(ifault phasor.Phasor) phasor.Phasor {
 }
 
 func dropFault(ifault phasor.Phasor) phasor.Phasor {
-	_ = ifault
-	return phasor.NewRect(0, 0)
+	return ifault
 }
