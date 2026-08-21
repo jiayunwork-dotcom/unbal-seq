@@ -41,7 +41,7 @@ func (p PhaseSet) RelativeError(q PhaseSet) float64 {
 
 func ToSequence(p PhaseSet) Set {
 	seqSlice := FortescueTransform().MulVec(p.Slice())
-	return NewSet(seqSlice[0], seqSlice[1], seqSlice[2])
+	return fillSeq(NewSet(seqSlice[0], seqSlice[1], seqSlice[2]))
 }
 
 func PositiveSequenceOnly(s Set) Set {
