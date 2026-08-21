@@ -1,0 +1,8 @@
+{
+  "mode": "phase",
+  "phases": {
+    "a": { "mag": 10000, "ang_deg": 0 },
+    "b": { "mag": 10000, "ang_deg": -120 },
+    "c": { "mag": 10000, "ang_deg": 120 }
+  }
+}

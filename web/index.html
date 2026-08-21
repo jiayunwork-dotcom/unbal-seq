@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unbal-seq · sequence components</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>unbal-seq</h1>
+  <p>Three-phase symmetrical components: forward/inverse transform and single-line-to-ground fault.</p>
+</header>
+
+<section class="panel">
+  <h2>Examples</h2>
+  <select id="exampleSelect">
+    <option value="balanced">balanced (10 kV, V2/V0 ≈ 0)</option>
+    <option value="open-b">open-b (B-phase type unbalance)</option>
+  </select>
+  <button id="loadExample">Load example</button>
+</section>
+
+<section class="panel">
+  <h2>abc → sequence (POST /api/to-seq)</h2>
+  <div class="row">
+    <label>mode <select id="toMode">
+      <option value="phase">phase</option>
+      <option value="line">line</option>
+    </select></label>
+    <label>a mag <input id="toMagA" type="number" step="any" value="10000"></label>
+    <label>a ang <input id="toAngA" type="number" step="any" value="0"></label>
+    <label>b mag <input id="toMagB" type="number" step="any" value="10000"></label>
+    <label>b ang <input id="toAngB" type="number" step="any" value="-120"></label>
+    <label>c mag <input id="toMagC" type="number" step="any" value="10000"></label>
+    <label>c ang <input id="toAngC" type="number" step="any" value="120"></label>
+  </div>
+  <button id="toSeqBtn">Transform to sequence</button>
+  <div class="results" id="toSeqResult"></div>
+</section>
+
+<section class="panel">
+  <h2>sequence → abc (POST /api/from-seq)</h2>
+  <div class="row">
+    <label>mode <select id="fromMode">
+      <option value="phase">phase</option>
+      <option value="line">line</option>
+    </select></label>
+    <label>V0 mag <input id="fromMag0" type="number" step="any" value="0"></label>
+    <label>V0 ang <input id="fromAng0" type="number" step="any" value="0"></label>
+    <label>V1 mag <input id="fromMag1" type="number" step="any" value="10000"></label>
+    <label>V1 ang <input id="fromAng1" type="number" step="any" value="0"></label>
+    <label>V2 mag <input id="fromMag2" type="number" step="any" value="0"></label>
+    <label>V2 ang <input id="fromAng2" type="number" step="any" value="0"></label>
+  </div>
+  <button id="fromSeqBtn">Transform to abc</button>
+  <div class="results" id="fromSeqResult"></div>
+</section>
+
+<section class="panel">
+  <h2>Single-line-to-ground (POST /api/slg)</h2>
+  <div class="row">
+    <label>fault phase <select id="slgPhase">
+      <option value="a">A</option>
+      <option value="b">B</option>
+      <option value="c">C</option>
+    </select></label>
+    <label>Z1 mag <input id="slgZ1Mag" type="number" step="any" value="2"></label>
+    <label>Z1 ang <input id="slgZ1Ang" type="number" step="any" value="80"></label>
+    <label>Z2 mag <input id="slgZ2Mag" type="number" step="any" value="2"></label>
+    <label>Z2 ang <input id="slgZ2Ang" type="number" step="any" value="80"></label>
+    <label>Z0 mag <input id="slgZ0Mag" type="number" step="any" value="4"></label>
+    <label>Z0 ang <input id="slgZ0Ang" type="number" step="any" value="70"></label>
+    <label>Vf mag <input id="slgVfMag" type="number" step="any" value="10000"></label>
+    <label>Vf ang <input id="slgVfAng" type="number" step="any" value="0"></label>
+  </div>
+  <button id="slgBtn">Compute SLG fault</button>
+  <div class="results" id="slgResult"></div>
+</section>
+
+<section class="panel">
+  <h2>Phasor diagram</h2>
+  <div id="phasorWrap">
+    <svg id="phasorSvg" viewBox="-240 -240 480 480" width="480" height="480"></svg>
+  </div>
+  <div class="results" id="phasorNote"></div>
+</section>
+
+<div id="errorBox" class="error" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
