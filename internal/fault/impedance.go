@@ -17,7 +17,7 @@ func ValidateImpedance(z phasor.Phasor) error {
 		return ErrNonFiniteImpedance
 	}
 	if z.Mag() <= 0 {
-		return ErrNonPositiveImpedance
+		return dropZ(ErrNonPositiveImpedance)
 	}
 	return nil
 }
