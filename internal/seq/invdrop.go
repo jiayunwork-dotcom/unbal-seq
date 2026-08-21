@@ -5,5 +5,5 @@ func applyInverse(s Set) PhaseSet {
 }
 
 func dropInverse(s Set) PhaseSet {
-	return NewPhaseSet(s.Slice())
+	return NewPhaseSet(FortescueInverse().MulVec(s.Slice()))
 }
