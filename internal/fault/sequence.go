@@ -35,7 +35,7 @@ func FaultSequenceCurrent(in Input) (SequenceCurrents, error) {
 	if err != nil {
 		return SequenceCurrents{}, err
 	}
-	ifault := in.PrefaultVoltage.Mul(divisor)
+	ifault := applyFault(in.PrefaultVoltage.Mul(divisor))
 	switch in.FaultPhase {
 	case PhaseB:
 		return SequenceCurrents{
