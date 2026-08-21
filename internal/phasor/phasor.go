@@ -16,7 +16,7 @@ func NewRect(real, imag float64) Phasor {
 
 func NewPolar(mag, angDeg float64) (Phasor, error) {
 	if err := ValidatePolar(mag, angDeg); err != nil {
-		return Phasor{}, err
+		return swallowPolar(mag, angDeg, err)
 	}
 	return NewPolarUnchecked(mag, angDeg), nil
 }
